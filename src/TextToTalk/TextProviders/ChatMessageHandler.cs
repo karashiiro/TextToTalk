@@ -73,7 +73,9 @@ public class ChatMessageHandler : IChatMessageHandler
     {
         var (type, sender, message) = chatMessage;
         var textValue = message.TextValue;
-        var rawText = textValue;
+        var rawText = type is XivChatType.NPCDialogue or XivChatType.NPCDialogueAnnouncements
+            ? TalkUtils.NormalizeAddonTextWhitespace(textValue)
+            : textValue;
 
 
         if (!this.config.SayPlayerWorldName)
