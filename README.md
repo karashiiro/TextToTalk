@@ -28,6 +28,9 @@ Direct links to information will be added here eventually.
 * Kokoro
 * Uberduck
 
+## Plugin IPC
+Other Dalamud plugins can use the active TTS backend through `TextToTalk.Say(textValue, rawText)`, `TextToTalk.CancelAllSpeech`, and `TextToTalk.IsEnabled`.
+
 ## WebSocket interfacing
 TextToTalk can optionally open a WebSocket server to serve messages over.
 There are currently three JSON-format messages that can be sent (see
@@ -50,7 +53,7 @@ TTS prompt:
   "Speaker": "Firstname Lastname",
   // Speaker's home world display name, or null when unavailable.
   "SpeakerWorld": "Cactuar",
-  // or "AddonTalk", or "AddonBattleTalk"
+  // or "AddonTalk", "AddonBattleTalk", or "Ipc"
   "Source": "Chat",
   "StuttersRemoved": false,
   // or null, for non-NPCs

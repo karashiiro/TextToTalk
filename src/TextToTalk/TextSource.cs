@@ -6,5 +6,6 @@
         Chat,
         AddonTalk,
         AddonBattleTalk,
+        Ipc,
     }
 }
