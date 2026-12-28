@@ -29,7 +29,7 @@ Direct links to information will be added here eventually.
 * Uberduck
 
 ## Plugin IPC
-Other Dalamud plugins can use the active TTS backend through `TextToTalk.Say(textValue, rawText)`, `TextToTalk.CancelAllSpeech`, and `TextToTalk.IsEnabled`.
+Other Dalamud plugins can use the active TTS backend through `TextToTalk.Say(textValue, rawText)`, `TextToTalk.SayConcurrent(textValue, rawText)`, `TextToTalk.CancelAllSpeech`, and `TextToTalk.IsEnabled`.
 
 ## WebSocket interfacing
 TextToTalk can optionally open a WebSocket server to serve messages over.

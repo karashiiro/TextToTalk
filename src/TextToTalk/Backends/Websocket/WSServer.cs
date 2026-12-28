@@ -58,7 +58,11 @@ public class WSServer : IDisposable
 
     public void Broadcast(SayRequest request)
     {
-        var ipcMessage = this.mapper.MapSayRequest(request);
+        var normalizedRequest =   request.Source == TextSource.IpcConcurrent
+                                ? request with { Source = TextSource.Ipc }
+                                : request;
+
+        var ipcMessage = this.mapper.MapSayRequest(normalizedRequest);
         Broadcast(ipcMessage);
     }
 
