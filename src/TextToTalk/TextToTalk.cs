@@ -155,7 +155,7 @@ private readonly IDalamudPluginInterface pluginInterface;
 
             this.http = new HttpClient();
             this.backendManager = new VoiceBackendManager(this.config, this.http, pi.UiBuilder, this.notificationService);
-            this.ipc = new TextToTalkIpc(pi, SayFromIpc, this.backendManager.CancelAllSpeech, () => this.config.Enabled);
+            this.ipc = new TextToTalkIpc(pi, SayFromIpc, SayConcurrentFromIpc, this.backendManager.CancelAllSpeech, () => this.config.Enabled);
             this.StylesWindow = new VoiceStyles(this.backendManager, this.configUIDelegates, this.config);
             this.playerService = new PlayerService(playerCollection, this.config.GetVoiceConfig().VoicePresets);
             this.npcService = new NpcService(npcCollection, this.config.GetVoiceConfig().VoicePresets);
@@ -468,6 +468,21 @@ private readonly IDalamudPluginInterface pluginInterface;
                 FunctionalUtils.RunSafely(
                     () => Say(null, SeString.Empty, null, textValue, rawText, TextSource.Ipc, null),
                     ex => DetailedLog.Error(ex, "Failed to say IPC text"));
+            });
+        }
+
+        private void SayConcurrentFromIpc(string textValue, string rawText)
+        {
+            if (!this.config.Enabled || string.IsNullOrWhiteSpace(textValue))
+            {
+                return;
+            }
+
+            _ = this.framework.RunOnFrameworkThread(() =>
+            {
+                FunctionalUtils.RunSafely(
+                    () => Say(null, SeString.Empty, null, textValue, rawText, TextSource.IpcConcurrent, null),
+                    ex => DetailedLog.Error(ex, "Failed to say concurrent IPC text"));
             });
         }
 

@@ -7,5 +7,6 @@
         AddonTalk,
         AddonBattleTalk,
         Ipc,
+        IpcConcurrent,
     }
 }
